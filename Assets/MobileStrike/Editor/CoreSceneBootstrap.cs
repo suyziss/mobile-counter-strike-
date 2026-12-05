@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using MobileStrike.Mobile;
 using MobileStrike.Player;
+using PlayerSettingsAsset = MobileStrike.Player.PlayerSettings;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -47,10 +48,10 @@ namespace MobileStrike.Editor
             System.IO.Directory.CreateDirectory("Assets/MobileStrike/Scenes");
             System.IO.Directory.CreateDirectory("Assets/MobileStrike/Settings");
 
-            var settings = AssetDatabase.LoadAssetAtPath<PlayerSettings>(SettingsPath);
+            var settings = AssetDatabase.LoadAssetAtPath<PlayerSettingsAsset>(SettingsPath);
             if (settings == null)
             {
-                settings = ScriptableObject.CreateInstance<PlayerSettings>();
+                settings = ScriptableObject.CreateInstance<PlayerSettingsAsset>();
                 AssetDatabase.CreateAsset(settings, SettingsPath);
             }
 
@@ -170,7 +171,7 @@ namespace MobileStrike.Editor
             var text = textObject.GetComponent<Text>();
             text.text = label;
             text.alignment = TextAnchor.MiddleCenter;
-            text.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+            text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             text.fontSize = (int)fontSize;
             text.color = Color.white;
             button.targetGraphic = root.GetComponent<Image>();
