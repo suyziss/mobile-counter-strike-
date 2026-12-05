@@ -1,27 +1,29 @@
-# Automated Core scene
+# Automated Android build
 
-The Unity Editor bootstrap in `Assets/MobileStrike/Editor/CoreSceneBootstrap.cs` creates a playable baseline scene automatically when the project opens in the Editor or in batch mode.
+The GitHub Actions workflow builds an ARM64 Android APK with Unity 6.
 
-It creates:
-- A basic 3D arena with cover blocks.
-- A first-person player using CharacterController.
-- Main camera and camera driver.
-- On-screen movement joystick, look area, sprint and jump controls.
-- PlayerSettings asset.
-- An enabled `CoreTest` scene entry in Editor Build Settings.
+## What CI does
 
-To regenerate manually in Unity Editor, use **Mobile Strike → Generate Core Test Scene**.
+1. Opens the Unity project with Unity 6.0.23f1.
+2. Generates the `CoreTest` scene if it is missing.
+3. Configures Android package ID `com.suyziss.mobilestrike`, minimum Android API 26, ARM64 architecture, and IL2CPP.
+4. Builds `build/Android/MobileStrike.apk`.
+5. Verifies that the APK exists and is non-empty, then uploads the `MobileStrike-Android-APK` artifact.
 
-## Android build
+The scene generator is invoked by a dedicated Unity build method, rather than relying only on an Editor startup callback.
 
-The GitHub Actions workflow runs on pushes to `main` and can also be started manually. Configure these repository Actions secrets before the Unity build can authenticate:
+## Required GitHub secrets
 
-- `UNITY_LICENSE`
-- `UNITY_EMAIL`
-- `UNITY_PASSWORD`
+Configure these repository Actions secrets:
 
-The workflow produces an APK artifact named `MobileStrike-Android-APK`. A successful workflow run and uploaded artifact are required before the APK can be considered built.
+- `UNITY_LICENSE` — activated Unity license file contents.
+- `UNITY_EMAIL` — Unity account email.
+- `UNITY_PASSWORD` — Unity account password.
 
-## Known first-build validation
+The workflow checks that all three secrets exist before starting Unity and prints a direct error if any are missing.
 
-This is the first automated Unity scene/build pass. Unity 6 package resolution, license activation, and Android toolchain compatibility are validated by the actual Actions run; any failure should be fixed from its logs before release.
+## Starting a build
+
+The workflow starts on pushes to `main` and can also be started manually from the Actions tab using **Build Android APK → Run workflow**.
+
+An APK is considered available only when the workflow completes successfully and the artifact is uploaded.
