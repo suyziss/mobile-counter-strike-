@@ -114,7 +114,7 @@ namespace MobileStrike.Editor
             SetObjectReference(joystickLogic, "handle", handleRect);
             hud.MovementJoystick = joystickLogic;
 
-            var lookArea = CreatePanel("LookArea", canvas.transform, new Vector2(0.48f, 0f), new Vector2(0.48f, 0f), new Vector2(1f, 1f), new Color(0f, 0f, 0f, 0.015f));
+            var lookArea = CreatePanel("LookArea", canvas.transform, new Vector2(0.48f, 0f), new Vector2(1f, 1f), new Vector2(1f, 1f), new Color(0f, 0f, 0f, 0.015f));
             var look = lookArea.AddComponent<TouchLook>();
             hud.LookArea = look;
 
@@ -183,7 +183,7 @@ namespace MobileStrike.Editor
             var text = textObject.GetComponent<Text>();
             text.text = label;
             text.alignment = TextAnchor.MiddleCenter;
-            text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            text.font = Resources.GetBuiltinResource<Font>("Arial.ttf");\n            if (text.font == null) text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             text.fontSize = (int)fontSize;
             text.color = Color.white;
             button.targetGraphic = root.GetComponent<Image>();
