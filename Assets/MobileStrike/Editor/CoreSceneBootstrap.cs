@@ -26,6 +26,18 @@ namespace MobileStrike.Editor
         [MenuItem("Mobile Strike/Generate Core Test Scene")]
         public static void GenerateFromMenu() => BuildScene(true);
 
+        public static void GenerateForBuild()
+        {
+            if (EditorApplication.isCompiling)
+                throw new System.InvalidOperationException("Unity is still compiling scripts; scene generation cannot start.");
+            BuildScene(false);
+            if (AssetDatabase.LoadAssetAtPath<SceneAsset>(ScenePath) == null)
+                throw new System.InvalidOperationException("CoreTest scene was not generated.");
+            EnsureBuildSettings();
+            AssetDatabase.SaveAssets();
+            AssetDatabase.Refresh();
+        }
+
         private static void EnsureScene()
         {
             if (EditorApplication.isCompiling || EditorApplication.isUpdating) return;
