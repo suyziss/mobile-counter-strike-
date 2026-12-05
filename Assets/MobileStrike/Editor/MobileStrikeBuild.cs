@@ -1,7 +1,8 @@
 #if UNITY_EDITOR
 using System.IO;
 using System.Linq;
-using UnityEditor;\nusing UnityEditor.Build;
+using UnityEditor;
+using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
 using UnityEngine;
 
