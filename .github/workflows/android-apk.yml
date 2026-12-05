@@ -2,17 +2,10 @@ name: Build Android APK
 
 on:
   workflow_dispatch:
-  push:
-    branches: [ main ]
-    paths:
-      - "Assets/**"
-      - "Packages/**"
-      - "ProjectSettings/**"
-      - ".github/workflows/android-apk.yml"
 
 jobs:
   build:
-    name: Unity Android ARM64 APK
+    name: Unity Android APK
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -32,7 +25,6 @@ jobs:
           buildName: MobileStrike
           buildsPath: build
           versioning: Semantic
-          customParameters: -architecture ARM64
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
