@@ -20,7 +20,7 @@ namespace MobileStrike.Player
         {
             if (cameraPivot == null || mobileHUD == null || settings == null) return;
 
-            Vector2 delta = mobileHUD.LookInput * settings.GetSensitivity();
+            Vector2 delta = mobileHUD.ConsumeLookInput() * settings.GetSensitivity();
             float yInput = settings.invertLookY ? delta.y : -delta.y;
 
             pitch = Mathf.Clamp(pitch + yInput, -settings.verticalLookLimit, settings.verticalLookLimit);
