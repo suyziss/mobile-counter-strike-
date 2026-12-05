@@ -5,15 +5,35 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: mobile-strike-android-build
+  cancel-in-progress: true
+
 jobs:
   build:
-    name: Unity Android APK
+    name: Unity 6 Android ARM64 APK
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
           lfs: true
+          fetch-depth: 0
+
+      - name: Check Unity license secrets
+        env:
+          HAS_UNITY_LICENSE: ${{ secrets.UNITY_LICENSE != '' }}
+          HAS_UNITY_EMAIL: ${{ secrets.UNITY_EMAIL != '' }}
+          HAS_UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD != '' }}
+        run: |
+          if [ "$HAS_UNITY_LICENSE" != "true" ] || [ "$HAS_UNITY_EMAIL" != "true" ] || [ "$HAS_UNITY_PASSWORD" != "true" ]; then
+            echo "::error::Unity license secrets are missing. Add UNITY_LICENSE, UNITY_EMAIL and UNITY_PASSWORD in repository Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+          echo "Unity license secrets are present."
 
       - name: Build Android APK
         uses: game-ci/unity-builder@v4
@@ -22,16 +42,24 @@ jobs:
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
         with:
+          unityVersion: 6000.0.23f1
           targetPlatform: Android
           androidAppBundle: false
           buildName: MobileStrike
           buildsPath: build
+          buildMethod: MobileStrike.Editor.MobileStrikeBuild.PerformAndroidBuild
           versioning: Semantic
+
+      - name: Verify APK output
+        run: |
+          test -s build/Android/MobileStrike.apk
+          file build/Android/MobileStrike.apk
+          ls -lh build/Android/MobileStrike.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: MobileStrike-Android-APK
-          path: build/Android/**/*.apk
+          path: build/Android/MobileStrike.apk
           if-no-files-found: error
           retention-days: 14
